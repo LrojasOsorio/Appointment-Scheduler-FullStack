@@ -1,22 +1,10 @@
 "use strict";
-// // const nombre: string = "Laura"
-const caribartura1 = {
-    creator: "Matt Groening",
-    year: 1990,
-    character: "Charles Montgomery Burns",
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
 };
-const caribartura2 = {
-    creator: "Mat Groening",
-    year: 1999,
-    character: "Bender Rodriguez,"
-};
-const caribartura3 = {
-    creator: "Loren Bouchard",
-    year: 2011,
-    character: "Bob Belcher"
-};
-const cartoons1 = {
-    name: "My Cartoons",
-    cartoon: [caribartura1, caribartura2, caribartura3]
-};
-console.log(cartoons1.cartoon[0]);
+Object.defineProperty(exports, "__esModule", { value: true });
+const server_1 = __importDefault(require("./server"));
+const envs_1 = require("./config/envs");
+server_1.default.listen(envs_1.PORT, () => {
+    console.log(`server listening on port ${envs_1.PORT}`);
+});
