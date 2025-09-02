@@ -12,8 +12,10 @@
   "moduleResolution": "node",
   "esModuleInterop": true,
     "types": [],
+  "emitDecoratorMetadata": true,
+  "experimentalDecorators": true,
     // For nodejs:
-    // "lib": ["esnext"],
+    "lib": ["ES6"],
     // "types": ["node"],
     // and npm install -D @types/node
 
@@ -42,6 +44,7 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "auto",
     "skipLibCheck": true,
+    "strictPropertyInitialization": false
   },
    "include": ["src/**/*.ts"],
   "exclude": ["node_modules"]
