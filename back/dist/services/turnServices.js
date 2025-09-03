@@ -8,44 +8,44 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.cancelTurnService = exports.createTurnService = exports.getTurnoByIdService = exports.getAllTurnsService = void 0;
-const data_source_1 = require("../config/data-source");
-const turnEntities_1 = require("../entities/turnEntities");
-const userEntities_1 = require("../entities/userEntities");
+const TurnoRepository_1 = __importDefault(require("../repositories/TurnoRepository"));
+const UserRepository_1 = __importDefault(require("../repositories/UserRepository"));
 const turnsInterfaces_1 = require("../interfaces/turnsInterfaces");
-const turnRepository = data_source_1.AppDataSource.getRepository(turnEntities_1.Turno);
-const userRepository = data_source_1.AppDataSource.getRepository(userEntities_1.User);
 const getAllTurnsService = () => __awaiter(void 0, void 0, void 0, function* () {
-    return yield turnRepository.find({ relations: ["user"] });
+    return yield TurnoRepository_1.default.find({ relations: ["user"] });
 });
 exports.getAllTurnsService = getAllTurnsService;
 const getTurnoByIdService = (id) => __awaiter(void 0, void 0, void 0, function* () {
-    return yield turnRepository.findOne({
+    return yield TurnoRepository_1.default.findOne({
         where: { id },
         relations: ["user"],
     });
 });
 exports.getTurnoByIdService = getTurnoByIdService;
 const createTurnService = (date, time, userId) => __awaiter(void 0, void 0, void 0, function* () {
-    const user = yield userRepository.findOneBy({ id: userId });
+    const user = yield UserRepository_1.default.findOneBy({ id: userId });
     if (!user) {
         throw new Error("Usuario no encontrado");
     }
-    const newTurno = turnRepository.create({
+    const newTurno = TurnoRepository_1.default.create({
         date,
         time,
-        user: user,
+        user,
         status: turnsInterfaces_1.Status.active,
     });
-    return yield turnRepository.save(newTurno);
+    return yield TurnoRepository_1.default.save(newTurno);
 });
 exports.createTurnService = createTurnService;
 const cancelTurnService = (turnoId) => __awaiter(void 0, void 0, void 0, function* () {
-    const turno = yield turnRepository.findOneBy({ id: turnoId });
+    const turno = yield TurnoRepository_1.default.findOneBy({ id: turnoId });
     if (!turno)
         return null;
     turno.status = turnsInterfaces_1.Status.cancelled;
-    return yield turnRepository.save(turno);
+    return yield TurnoRepository_1.default.save(turno);
 });
 exports.cancelTurnService = cancelTurnService;

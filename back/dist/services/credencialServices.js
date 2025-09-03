@@ -8,28 +8,27 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.validateCredencialService = exports.createCredencialService = void 0;
-const data_source_1 = require("../config/data-source");
-const credentialEntities_1 = require("../entities/credentialEntities");
-const credentialRepository = data_source_1.AppDataSource.getRepository(credentialEntities_1.Credencial);
+const CredencialRepository_1 = __importDefault(require("../repositories/CredencialRepository"));
 const createCredencialService = (credencialData) => __awaiter(void 0, void 0, void 0, function* () {
-    // Verificar si ya existe el username en la base de datos
-    const existing = yield credentialRepository.findOne({
+    const existing = yield CredencialRepository_1.default.findOne({
         where: { username: credencialData.username },
     });
     if (existing)
         throw new Error("El username ya está en uso");
-    // Crear y guardar la credencial en DB
-    const newCredential = credentialRepository.create({
+    const newCredential = CredencialRepository_1.default.create({
         username: credencialData.username,
         password: credencialData.password,
     });
-    return yield credentialRepository.save(newCredential);
+    return yield CredencialRepository_1.default.save(newCredential);
 });
 exports.createCredencialService = createCredencialService;
 const validateCredencialService = (username, password) => __awaiter(void 0, void 0, void 0, function* () {
-    const credential = yield credentialRepository.findOne({
+    const credential = yield CredencialRepository_1.default.findOne({
         where: { username },
     });
     if (!credential)

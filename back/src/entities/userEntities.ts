@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn, ManyToOne, OneToMany } from "typeorm"
+import { Column, Entity, PrimaryGeneratedColumn, ManyToOne, OneToMany, OneToOne, JoinColumn } from "typeorm"
 import { Turno } from "./turnEntities"
 import { Credencial } from "./credentialEntities"
 
@@ -24,8 +24,9 @@ export class User {
     @Column("integer")
     nDni: number
 
-     @ManyToOne(() => Credencial, (credential) => credential.user, { cascade: true })
-    credential: Credencial;
+     @OneToOne(() => Credencial, (credential) => credential.user, { cascade: true })
+     @JoinColumn()
+     credential: Credencial;
 
 
     @OneToMany(() => Turno, (turno: Turno) => turno.user)

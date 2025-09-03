@@ -43,7 +43,8 @@ __decorate([
     __metadata("design:type", Number)
 ], User.prototype, "nDni", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => credentialEntities_1.Credencial, (credential) => credential.user, { cascade: true }),
+    (0, typeorm_1.OneToOne)(() => credentialEntities_1.Credencial, (credential) => credential.user, { cascade: true }),
+    (0, typeorm_1.JoinColumn)(),
     __metadata("design:type", credentialEntities_1.Credencial)
 ], User.prototype, "credential", void 0);
 __decorate([

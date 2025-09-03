@@ -1,33 +1,31 @@
 import { AppDataSource } from "../config/data-source";
+import CredencialRepository from "../repositories/CredencialRepository";
 import { Credencial } from "../entities/credentialEntities";
 import { CreateCredentialDto } from "../DTO/credencialDto";
-
-const credentialRepository = AppDataSource.getRepository(Credencial);
 
 export const createCredencialService = async (
   credencialData: CreateCredentialDto
 ): Promise<Credencial> => {
-
-  // Verificar si ya existe el username en la base de datos
-  const existing = await credentialRepository.findOne({
+ 
+  const existing = await CredencialRepository.findOne({
     where: { username: credencialData.username },
   });
   if (existing) throw new Error("El username ya está en uso");
 
-  // Crear y guardar la credencial en DB
-  const newCredential = credentialRepository.create({
+ 
+  const newCredential = CredencialRepository.create({
     username: credencialData.username,
     password: credencialData.password,
   });
 
-  return await credentialRepository.save(newCredential);
+  return await CredencialRepository.save(newCredential);
 };
 
 export const validateCredencialService = async (
   username: string,
   password: string
 ): Promise<Credencial | null> => {
-  const credential = await credentialRepository.findOne({
+  const credential = await CredencialRepository.findOne({
     where: { username },
   });
 
@@ -36,6 +34,4 @@ export const validateCredencialService = async (
 
   return credential;
 };
-
-
 

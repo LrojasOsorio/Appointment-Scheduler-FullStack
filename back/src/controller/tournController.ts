@@ -1,8 +1,6 @@
-// turnControllers.ts
 import { Request, Response } from "express";
 import {getAllTurnsService, getTurnoByIdService, createTurnService, cancelTurnService} from "../services/turnServices"
 
-// Obtener todos los turnos
 export const getTurnController = async (req: Request, res: Response) => {
   try {
     const turns = await getAllTurnsService();
@@ -18,7 +16,7 @@ export const getTurnController = async (req: Request, res: Response) => {
   }
 };
 
-// Obtener un turno por ID
+
 export const getTurnIdController = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
@@ -40,7 +38,6 @@ export const getTurnIdController = async (req: Request, res: Response) => {
   }
 };
 
-// Crear un turno
 export const postTurnScheduleController = async (req: Request, res: Response) => {
   try {
     const { date, time, userId } = req.body;
@@ -59,7 +56,7 @@ export const postTurnScheduleController = async (req: Request, res: Response) =>
   }
 };
 
-// Cancelar un turno
+
 export const putTurnCancelController = async (req: Request, res: Response) => {
   try {
     const { id } = req.body;
