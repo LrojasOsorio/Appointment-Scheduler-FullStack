@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: url('./assets/istockphoto-1129029770-612x612.jpg') no-repeat center center fixed;
+  background-size: cover; /* se ajusta a toda la pantalla */
+  font-family: sans-serif;
+}
+
