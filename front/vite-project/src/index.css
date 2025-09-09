@@ -14,3 +14,11 @@ body {
   font-family: sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 80px; /* la altura de tu NavBar */
+  min-height: 100vh;       /* cada sección ocupa toda la pantalla */
+}

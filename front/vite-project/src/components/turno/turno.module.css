@@ -1,0 +1,29 @@
+.card {
+  background-color: rgba(43, 43, 43, 0.9); /* fondo gris oscuro translúcido */
+  border: 2px solid #8B0000; /* rojo oscuro */
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem;
+  width: 280px;
+  color: #f0f0f0;
+  box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+  font-family: 'Metal Mania', cursive; /* aplica tipografía general */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ff1a1a;
+}
+
+.title {
+  font-size: 1.5rem;
+  color: #ff1a1a;
+  margin-bottom: 0.5rem;
+}
+
+.info {
+  font-size: 1rem;
+  margin: 0.2rem 0;
+  color: #f0f0f0;
+}

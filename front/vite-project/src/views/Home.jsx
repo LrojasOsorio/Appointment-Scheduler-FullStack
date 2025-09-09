@@ -5,7 +5,6 @@ import Rooms from "../components/Salas"
 const Home = () => {
     return (
         <>
-        <NavBar/>
         <Rooms/>
         <Footer/>
         </>
