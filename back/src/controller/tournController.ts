@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import {getAllTurnsService, getTurnoByIdService, createTurnService, cancelTurnService} from "../services/turnServices"
+import { getAllTurnsService, getTurnoByIdService, createTurnService, cancelTurnService } from "../services/turnServices"
 
 export const getTurnController = async (req: Request, res: Response) => {
   try {
@@ -48,12 +48,13 @@ export const postTurnScheduleController = async (req: Request, res: Response) =>
       message: "Turno agendado correctamente",
       data: newTurn,
     });
-  } catch (error) {
+  } catch (error: any) {
     res.status(500).json({
       message: "Error al agendar turno",
-      error,
+      error: error.message || error
     });
   }
+
 };
 
 

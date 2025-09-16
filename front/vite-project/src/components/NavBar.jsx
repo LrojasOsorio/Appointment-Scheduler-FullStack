@@ -8,6 +8,8 @@ const NavBar = () => {
       <nav>
         <ul className={styles.links}>
           <li><a href="#home">HOME</a></li>
+          <li><a href="#registro">REGISTRO</a></li>
+          <li><a href="#login">LOGIN</a></li>
           <li><a href="#turnos">TURNOS</a></li>
         </ul>
       </nav>

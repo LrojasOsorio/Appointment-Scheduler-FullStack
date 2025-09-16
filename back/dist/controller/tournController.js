@@ -11,7 +11,6 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.putTurnCancelController = exports.postTurnScheduleController = exports.getTurnIdController = exports.getTurnController = void 0;
 const turnServices_1 = require("../services/turnServices");
-// Obtener todos los turnos
 const getTurnController = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const turns = yield (0, turnServices_1.getAllTurnsService)();
@@ -28,7 +27,6 @@ const getTurnController = (req, res) => __awaiter(void 0, void 0, void 0, functi
     }
 });
 exports.getTurnController = getTurnController;
-// Obtener un turno por ID
 const getTurnIdController = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const id = Number(req.params.id);
@@ -49,7 +47,6 @@ const getTurnIdController = (req, res) => __awaiter(void 0, void 0, void 0, func
     }
 });
 exports.getTurnIdController = getTurnIdController;
-// Crear un turno
 const postTurnScheduleController = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { date, time, userId } = req.body;
@@ -67,7 +64,6 @@ const postTurnScheduleController = (req, res) => __awaiter(void 0, void 0, void 
     }
 });
 exports.postTurnScheduleController = postTurnScheduleController;
-// Cancelar un turno
 const putTurnCancelController = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { id } = req.body;

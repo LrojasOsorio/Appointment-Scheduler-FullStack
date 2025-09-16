@@ -1,13 +1,13 @@
 .card {
-  background-color: rgba(43, 43, 43, 0.9); /* fondo gris oscuro translúcido */
-  border: 2px solid #8B0000; /* rojo oscuro */
+  background-color: rgba(43, 43, 43, 0.9); 
+  border: 2px solid #8B0000; 
   border-radius: 12px;
   padding: 1rem;
   margin: 1rem;
   width: 280px;
   color: #f0f0f0;
   box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
-  font-family: 'Metal Mania', cursive; /* aplica tipografía general */
+  font-family: 'Metal Mania', cursive; 
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -26,4 +26,25 @@
   font-size: 1rem;
   margin: 0.2rem 0;
   color: #f0f0f0;
+}
+
+.cancelButton {
+  margin-top: 0.8rem;
+  padding: 0.5rem 1rem;
+  background-color: #8B0000;
+  color: #f0f0f0;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Metal Mania', cursive;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 0 8px rgba(139, 0, 0, 0.6);
+}
+
+.cancelButton:hover {
+  background-color: #ff1a1a;
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 0 12px #ff1a1a;
 }

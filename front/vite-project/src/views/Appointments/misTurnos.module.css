@@ -4,6 +4,6 @@
   justify-content: center;
   gap: 1.5rem;
   padding: 2rem;
-  margin-top: 4rem; /* para no tapar el NavBar fijo */
-  margin-bottom: 4rem; /* para no chocar con el Footer */
+  margin-top: 4rem; 
+  margin-bottom: 4rem; 
 }

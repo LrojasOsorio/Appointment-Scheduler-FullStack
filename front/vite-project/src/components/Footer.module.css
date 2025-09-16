@@ -8,17 +8,17 @@
   align-items: center;
   gap: 2rem;
   padding: 1rem 0;
-  background-color: #2b2b2b; /* negro profundo */
+  background-color: #2b2b2b; 
   
 }
 
 .icon {
   font-size: 3rem;
-  color: #680202; /* gris metálico */
+  color: #680202; 
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .icon:hover {
-  color: #ff0000; /* rojo sangre en hover */
+  color: #ff0000; 
   transform: scale(1.2);
 }

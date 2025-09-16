@@ -61,12 +61,10 @@ exports.postUserRegister = postUserRegister;
 const postUserLogin = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { username, password } = req.body;
-        // Validar credenciales
         const credential = yield (0, credencialServices_1.validateCredencialService)(username, password);
         if (!credential) {
             return res.status(401).json({ message: "Usuario o contraseña incorrectos" });
         }
-        // Buscar el usuario asociado a esa credencial
         const user = yield UserRepository_1.default.findOne({
             where: { credential: { id: credential.id } },
             relations: ["credential"],
@@ -74,7 +72,6 @@ const postUserLogin = (req, res) => __awaiter(void 0, void 0, void 0, function* 
         if (!user) {
             return res.status(404).json({ message: "Usuario no encontrado" });
         }
-        // Responder con el formato esperado
         res.status(200).json({
             login: true,
             user: {

@@ -11,7 +11,7 @@ const myAppointments = [
         date: "2025-09-12",
         time: "14:00",
         userId: 102,
-        status: "Cancelled"
+        status: "Active"
     },
 ]
 

@@ -10,6 +10,8 @@ export const createCredencialService = async (
   const existing = await CredencialRepository.findOne({
     where: { username: credencialData.username },
   });
+  console.log("🔍 Buscando username:", credencialData.username, "→ encontrado:", existing);
+
   if (existing) throw new Error("El username ya está en uso");
 
  

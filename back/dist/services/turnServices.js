@@ -32,9 +32,23 @@ const createTurnService = (date, time, userId) => __awaiter(void 0, void 0, void
     if (!user) {
         throw new Error("Usuario no encontrado");
     }
+    const parsedDate = new Date(date);
+    const dayOfWeek = parsedDate.getDay();
+    if (dayOfWeek === 0 || dayOfWeek === 6) {
+        throw new Error("No se pueden agendar turnos sábados ni domingos");
+    }
+    const normalizedTime = time.replace(/-/g, ":");
+    const timeParts = normalizedTime.split(":");
+    if (timeParts.length < 2) {
+        throw new Error("El formato de la hora debe ser HH:MM:SS");
+    }
+    const hours = Number(timeParts[0]);
+    if (isNaN(hours) || hours < 10 || hours >= 20) {
+        throw new Error("El horario permitido es de 10:00 a 20:00");
+    }
     const newTurno = TurnoRepository_1.default.create({
-        date,
-        time,
+        date: parsedDate,
+        time: normalizedTime,
         user,
         status: turnsInterfaces_1.Status.active,
     });
