@@ -34,8 +34,9 @@ useEffect(() => {
 
 
   return (
+ 
     <div>
-      <h3 style={{ fontFamily: 'Metal Mania', color: '#8B0000', textAlign: 'center', marginTop: '2rem', fontSize: '4rem',  textShadow: '0 0 10px #3d0000'}}>
+      <h3 style={{ fontFamily: 'Metal Mania', color: '#8B0000', textAlign: 'center', marginTop: '8rem', fontSize: '4rem',  textShadow: '0 0 10px #3d0000'}}>
         Mis turnos
       </h3>
       <div className={styles.container}>
@@ -52,6 +53,7 @@ useEffect(() => {
         ))}
       </div>
     </div>
+
   );
 };
 

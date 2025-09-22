@@ -2,9 +2,11 @@ import { useState } from "react";
 import { validateLogin } from "../../helpers/validate";
 import styles from "./Login.module.css"
 import axios from "axios"
+import { useNavigate } from "react-router-dom";
 
 
 const Login = () => {
+    const navigate = useNavigate();
     const [login, setLogin] = useState({
         username: "",
         password: ""
@@ -29,6 +31,8 @@ const Login = () => {
     const handleOnSubmit = async (event) => {
         event.preventDefault();
 
+        navigate("/home");
+
         const validacionErrores = validateLogin(login);
         if (Object.keys(validacionErrores).length > 0) {
             setErrores(validacionErrores);
@@ -50,6 +54,7 @@ const Login = () => {
     };
 
     return (
+        <section id='login'>
         <form className={styles.formContainer} onSubmit={handleOnSubmit}>
             <h2>LOGIN</h2>
 
@@ -79,6 +84,7 @@ const Login = () => {
 
             <button type="submit" className={styles.submitBtn}>Login</button>
         </form>
+        </section>
     );
 
 }

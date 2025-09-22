@@ -2,6 +2,7 @@ import styles from "./turno.module.css";
 
 const Turno = ({ id, date, time, userId, status, onCancel }) => {
   return (
+    <section id="turnos">
     <div className={styles.card}>
       <h4 className={styles.title}>Turno #{id}</h4>
       <p className={styles.info}><strong>Fecha:</strong> {date}</p>
@@ -20,6 +21,7 @@ const Turno = ({ id, date, time, userId, status, onCancel }) => {
       )}
 
     </div>
+    </section>
   );
 };
 

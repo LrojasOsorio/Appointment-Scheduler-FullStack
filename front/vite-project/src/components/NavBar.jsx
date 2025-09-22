@@ -1,5 +1,6 @@
 import React from "react";
-import styles from "./NavBar.module.css"; // <- debe coincidir EXACTO
+import styles from "./NavBar.module.css"; 
+import { Link } from "react-router-dom";
 
 const NavBar = () => {
   return (
@@ -7,10 +8,10 @@ const NavBar = () => {
       <h1 className={styles.title}>LOS BORBOTONES STUDIO</h1>
       <nav>
         <ul className={styles.links}>
-          <li><a href="#home">HOME</a></li>
-          <li><a href="#registro">REGISTRO</a></li>
-          <li><a href="#login">LOGIN</a></li>
-          <li><a href="#turnos">TURNOS</a></li>
+          <li><Link to="home">HOME</Link></li>
+          <li><Link to="registro">REGISTRO</Link></li>
+          <li><Link to="login">LOGIN</Link></li>
+          <li><Link to="turnos">TURNOS</Link></li>
         </ul>
       </nav>
     </div>

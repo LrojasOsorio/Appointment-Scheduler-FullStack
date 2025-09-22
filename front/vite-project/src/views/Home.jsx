@@ -4,10 +4,10 @@ import Rooms from "../components/Salas"
 
 const Home = () => {
     return (
-        <>
+        <section id="home">
         <Rooms/>
         <Footer/>
-        </>
+        </section>
     )
 }
 
