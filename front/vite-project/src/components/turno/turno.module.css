@@ -1,15 +1,20 @@
 .card {
-  background-color: rgba(43, 43, 43, 0.9); 
+   background-color: rgba(43, 43, 43, 0.9); 
   border: 2px solid #8B0000; 
   border-radius: 12px;
   padding: 1rem;
-  margin: 1rem;
   width: 280px;
   color: #f0f0f0;
   box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
   font-family: 'Metal Mania', cursive; 
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-origin: center top; 
+  margin: 0;
+  margin-bottom: 0.5rem;
+  min-height: 200px; 
+  box-sizing: border-box;
 }
+
 
 .card:hover {
   transform: scale(1.05);
