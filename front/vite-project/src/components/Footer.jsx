@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <footer className={styles.footer}>
       <a
-        href="https://youtube.com"
+        href="https://www.youtube.com/watch?v=QapkGK-6G90"
         target="_blank"
         rel="noopener noreferrer"
         className={styles.icon}
@@ -13,7 +13,7 @@ const Footer = () => {
         <FaYoutube />
       </a>
       <a
-        href="https://instagram.com"
+        href="https://www.instagram.com/p/DO_YNzWDuZp/"
         target="_blank"
         rel="noopener noreferrer"
         className={styles.icon}
@@ -21,7 +21,7 @@ const Footer = () => {
         <FaInstagram />
       </a>
       <a
-        href="https://facebook.com"
+        href="https://www.facebook.com/photo/?fbid=122242927250190604&set=a.122201844644190604"
         target="_blank"
         rel="noopener noreferrer"
         className={styles.icon}

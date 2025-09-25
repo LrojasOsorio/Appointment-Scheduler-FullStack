@@ -32,10 +32,10 @@ export const createTurnService = async (
 
   
   const parsedDate = new Date(date);
-  const dayOfWeek = parsedDate.getDay(); 
+  const dayOfWeek = parsedDate.getUTCDay(); 
   if (dayOfWeek === 0 || dayOfWeek === 6) {
-    throw new Error("No se pueden agendar turnos sábados ni domingos");
-  }
+  throw new Error("Solo puedes agendar turnos de lunes a viernes de 10:00 a 20:00");
+}
 
   
   const normalizedTime = time.replace(/-/g, ":");

@@ -50,7 +50,7 @@ export const postTurnScheduleController = async (req: Request, res: Response) =>
     });
   } catch (error: any) {
     res.status(500).json({
-      message: "Error al agendar turno",
+      message: "El horario permitido es de lunes a viernes de 10:00 a 20:00",
       error: error.message || error
     });
   }

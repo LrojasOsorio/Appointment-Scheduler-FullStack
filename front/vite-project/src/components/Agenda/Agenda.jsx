@@ -74,7 +74,7 @@ const TurnoAgenda = () => {
       setAgenda({ date: "", time: "", room: "" });
     } catch (err) {
       console.error("Error creando turno", err);
-      alert("Ocurrió un error al guardar el turno.");
+      alert("El horario permitido es de lunes a viernes de 10:00 am a 08:00 pm.");
     }
   };
 
