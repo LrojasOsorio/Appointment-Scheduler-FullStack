@@ -42,7 +42,12 @@ export const postTurnScheduleController = async (req: Request, res: Response) =>
   try {
     const { date, time, userId } = req.body;
 
-    const newTurn = await createTurnService(new Date(date), time, userId);
+    const [year, month, day] = date.split("-").map(Number);
+    const [hours, minutes] = time.split(":").map(Number);
+
+    const parsedDate = new Date(year, month - 1, day, hours, minutes);
+
+    const newTurn = await createTurnService(parsedDate, time, userId);
 
     res.status(201).json({
       message: "Turno agendado correctamente",
@@ -51,11 +56,11 @@ export const postTurnScheduleController = async (req: Request, res: Response) =>
   } catch (error: any) {
     res.status(500).json({
       message: "El horario permitido es de lunes a viernes de 10:00 a 20:00",
-      error: error.message || error
+      error: error.message || error,
     });
   }
-
 };
+
 
 
 export const putTurnCancelController = async (req: Request, res: Response) => {
